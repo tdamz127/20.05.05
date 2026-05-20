@@ -1,0 +1,373 @@
+/* 
+ * Bybit Orders Frontend Styles (Isolated) 
+ */
+
+#bybit-orders-app {
+    background:#f9fbfd;
+    padding:16px;
+    border:1px solid #dfe6ee;
+    border-radius:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.04);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    color: #111827;
+}
+
+/* Layout & Spacing */
+#bybit-orders-app .p2p-row { margin-bottom:14px; }
+#bybit-orders-app h2.p2p-title { margin:0 0 10px 0; font-size:16px; font-weight:700; color: #1f2937; }
+
+/* Inputs & Selects */
+#bybit-orders-app .p2p-select, 
+#bybit-orders-app .p2p-input {
+    width:100%;
+    max-width:100%;
+    padding:9px 11px;
+    border:1px solid #cfd8e3;
+    border-radius:6px;
+    background:#fff;
+    font-size:14.5px;
+    color: #374151;
+    box-sizing: border-box;
+}
+#bybit-orders-app .p2p-input.short { max-width:150px; }
+#bybit-orders-app .p2p-select.small { width:120px; padding:6px 8px; height:34px; }
+
+#bybit-orders-app .inline { font-size:14.5px; margin-right: 8px; }
+#bybit-orders-app .inline-wrap { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+
+#bybit-orders-app .p2p-select:focus, 
+#bybit-orders-app .p2p-input:focus {
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 0 2px rgba(59,130,246,0.12);
+}
+
+/* Buttons */
+#bybit-orders-app .p2p-btn {
+    padding:9px 12px;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    background:#2563eb;
+    color:#fff;
+    font-weight:600;
+    font-size:13.5px;
+    transition:all .15s ease;
+    min-height:38px;
+    line-height: normal;
+}
+#bybit-orders-app .p2p-btn:hover { background:#1d4ed8; }
+#bybit-orders-app .p2p-btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+#bybit-orders-app .p2p-btn.ghost { background:#e5e7eb; color:#111827; }
+#bybit-orders-app .p2p-btn.ghost:hover { background:#d1d5db; }
+
+#bybit-orders-app .p2p-btn.small { padding:7px 10px; font-size:13px; min-height:34px; }
+#bybit-orders-app .btn-equal { min-height:38px; padding:9px 12px; font-size:13.5px; }
+
+#bybit-orders-app .muted { color:#6b7280; font-size:13.8px; }
+
+/* Actions & Account List */
+#bybit-orders-app .actions-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+#bybit-orders-app .auto-wrap { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+#bybit-orders-app .p2p-acc-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+
+#bybit-orders-app .p2p-acc-list {
+    border:1px solid #e5e7eb;
+    padding:8px;
+    max-height:230px;
+    overflow:auto;
+    border-radius:8px;
+    background:#fff;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+#bybit-orders-app .p2p-acc-item {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:4px 2px;
+    border-bottom:1px solid #f3f4f6;
+    font-size:14px;
+}
+#bybit-orders-app .p2p-acc-item:last-child { border-bottom:none; }
+#bybit-orders-app .p2p-acc-item input { margin:0; transform:scale(1.05); }
+
+/* Progress Bar */
+#bybit-orders-app .p2p-progress { height:9px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin-top:4px; }
+#bybit-orders-app .p2p-progress-bar { height:100%; width:0; background:linear-gradient(90deg,#3b82f6,#06b6d4); transition: width 0.2s ease; }
+
+/* Table */
+#bybit-orders-app .p2p-table-container { width:100%; overflow-x:auto; }
+#bybit-orders-app .p2p-table { 
+    width:100%; 
+    border-collapse:collapse; 
+    margin-top:8px; 
+    background:#fff; 
+    border-radius:6px; 
+    overflow:hidden; 
+    box-shadow:0 1px 6px rgba(0,0,0,0.04); 
+    font-size:13.8px; 
+    color: #374151;
+}
+#bybit-orders-app .p2p-table th { background: #f3f4f6; font-weight: 600; }
+#bybit-orders-app .p2p-table th, 
+#bybit-orders-app .p2p-table td { border:1px solid #e5e7eb; padding:7px; text-align:left; white-space:nowrap; }
+
+/* 
+ * [GLOBAL UTILITIES] 
+ * Đưa ra ngoài #bybit-orders-app để dùng chung cho cả Modal Popup
+ */
+.text-success { color: #2e7d32 !important; font-weight: 600; }
+.text-danger { color: #d32f2f !important; font-weight: 600; }
+.text-muted-small { color: #888; font-size: 0.9em; margin-left: 4px; }
+.row-internal { background-color: #fff8dc !important; }
+.link-qr { margin-left:5px; color:#f7a600; text-decoration: none; }
+.link-qr:hover { text-decoration: underline; }
+.only-you-tag { color:#f59e0b; font-weight:normal; font-size:0.9em; }
+.p2p-err { color:#dc2626; margin-top:6px; white-space:pre-wrap; }
+
+/* Pills & status */
+.pill { display:inline-block; padding:2px 7px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; }
+.pill.buy { background:#16a34a; }
+.pill.sell { background:#f97316; }
+
+/* Advertiser Level Icons & Text */
+.va-level-icon { width:16px; height:16px; vertical-align:text-bottom; margin-right:4px; }
+.header-va-icon { width:14px; height:14px; vertical-align:middle; margin-left:4px; }
+.va-gold { color:#FFD700; font-weight:bold; }
+.va-silver { color:#C0C0C0; font-weight:bold; }
+.va-bronze { color:#CD7F32; font-weight:bold; }
+
+/* 
+ * Chat Modal 
+ */
+#orders-chat-backdrop { 
+    position:fixed; inset:0; background:rgba(0,0,0,0.5); 
+    display:none; align-items:center; justify-content:center; 
+    z-index:99999; padding:16px; box-sizing:border-box; 
+}
+#orders-chat-backdrop .chat-modal { 
+    background:#fff; width: min(1200px, 95vw); max-height:90vh; 
+    border-radius:10px; box-shadow:0 10px 40px rgba(0,0,0,0.18); 
+    display:flex; flex-direction:column; overflow:hidden; 
+    font-family: inherit;
+    color: #111827; /* Đảm bảo màu chữ chuẩn */
+}
+#orders-chat-backdrop .chat-header { 
+    padding:12px 14px; border-bottom:1px solid #e5e7eb; 
+    display:flex; justify-content:space-between; align-items:center; gap:10px; 
+}
+#orders-chat-backdrop .chat-body { 
+    padding:12px 16px; 
+    overflow-y:auto; 
+    flex:1; 
+    background:#f0f2f5; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat Footer Layout */
+#orders-chat-backdrop .chat-footer {
+    padding: 10px;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+#orders-chat-backdrop .chat-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* Chat Controls */
+.btn-upload-trigger {
+    width: 36px; height: 36px; border-radius: 50%;
+    background-color: #f0f2f5; color: #0084ff;
+    font-size: 20px; font-weight: bold; border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s; flex-shrink: 0;
+}
+.btn-upload-trigger:hover { background-color: #e4e6eb; }
+
+#orders-chat-text {
+    flex: 1; border-radius: 20px; padding: 10px 16px;
+    border: 1px solid #ddd; background: #f0f2f5;
+    outline: none; transition: border 0.2s; height: 40px;
+}
+#orders-chat-text:focus { border-color: #0084ff; background: #fff; }
+
+#orders-chat-send {
+    border-radius: 20px; padding: 8px 16px;
+    background: #0084ff; color: white;
+    font-weight: 600; border: none; cursor: pointer;
+    transition: background 0.2s; height: 40px; min-width: 60px;
+}
+#orders-chat-send:hover { background: #0073e6; }
+#orders-chat-send:disabled { background: #b0d5ff; cursor: not-allowed; }
+
+#orders-chat-file-preview {
+    display: none; padding: 8px 12px; font-size: 13px;
+    background: #eef3f8; color: #0084ff; border-radius: 8px;
+    margin-bottom: 8px; justify-content: space-between; align-items: center;
+    border: 1px dashed #b0d5ff;
+}
+#orders-chat-file-preview span { font-weight: 500; }
+.btn-clear-file {
+    cursor: pointer; font-weight: bold; color: #ff4d4f;
+    margin-left: 10px; font-size: 16px; padding: 0 5px;
+}
+#orders-chat-file { display: none; }
+
+/* 
+ * --- CHAT MESSAGES BUBBLES ---
+ */
+#orders-chat-backdrop .chat-msg {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    max-width: 80%;
+    width: fit-content;
+    position: relative;
+}
+
+/* Partner */
+#orders-chat-backdrop .chat-msg.partner { align-self: flex-start; }
+#orders-chat-backdrop .chat-msg.partner .chat-bubble {
+    background-color: #ffffff;
+    color: #1c1e21;
+    border-radius: 12px;
+    border-top-left-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+#orders-chat-backdrop .chat-msg.partner .chat-meta { text-align: left; margin-left: 2px; }
+
+/* Me */
+#orders-chat-backdrop .chat-msg.me { align-self: flex-end; align-items: flex-end; }
+#orders-chat-backdrop .chat-msg.me .chat-bubble {
+    background-color: #0084ff;
+    color: #ffffff;
+    border-radius: 12px;
+    border-top-right-radius: 2px;
+}
+#orders-chat-backdrop .chat-msg.me .chat-meta { text-align: right; margin-right: 2px; }
+#orders-chat-backdrop .chat-msg.me .chat-bubble a { color: #ffd700; text-decoration: underline; }
+
+/* Sub-elements */
+#orders-chat-backdrop .chat-meta { font-size: 11px; color: #65676b; margin-bottom: 4px; }
+#orders-chat-backdrop .chat-bubble {
+    padding: 8px 12px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    word-break: break-word;
+    position: relative;
+}
+#orders-chat-backdrop .chat-img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 4px;
+    display: block;
+}
+
+#orders-chat-backdrop .p2p-select,
+#orders-chat-backdrop .p2p-input,
+#orders-chat-backdrop .p2p-btn { box-sizing: border-box; }
+
+/* 
+ * --- NEW UPDATES: MEDIA & SYSTEM MSG & INLINE STATUS --- 
+ */
+#orders-chat-backdrop .chat-thumb {
+    max-width: 150px;
+    max-height: 150px;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: block;
+    margin-top: 4px;
+    border: 1px solid #eee;
+    background: #fff;
+}
+#orders-chat-backdrop .chat-thumb:hover {
+    transform: scale(1.02);
+    opacity: 0.95;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+#orders-chat-backdrop .file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.05);
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #0084ff;
+    font-weight: 500;
+    transition: background 0.2s;
+    margin-top: 2px;
+}
+#orders-chat-backdrop .chat-msg.me .file-link {
+    color: #fff !important; 
+    background: rgba(255,255,255,0.2);
+}
+#orders-chat-backdrop .file-link:hover {
+    background: rgba(0,0,0,0.1);
+    text-decoration: none;
+}
+#orders-chat-backdrop .chat-msg.me .file-link:hover {
+    background: rgba(255,255,255,0.3);
+}
+#orders-chat-backdrop .file-icon { font-size: 16px; }
+
+#orders-chat-backdrop .chat-msg.system {
+    align-self: center;
+    width: 100%;
+    margin: 10px 0;
+    max-width: 90%;
+    align-items: center; 
+}
+#orders-chat-backdrop .chat-msg.system .chat-bubble {
+    background-color: #e4e6eb;
+    color: #65676b;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    text-align: center;
+    border: none;
+    width: fit-content;
+    margin: 0 auto;
+    box-shadow: none;
+}
+#orders-chat-backdrop .chat-msg.system .chat-meta {
+    text-align: center;
+    margin-bottom: 2px;
+    font-size: 10px;
+    color: #999;
+    display: none; 
+}
+
+#orders-chat-backdrop .msg-status {
+    font-size: 10px;
+    margin-top: 3px;
+    font-style: italic;
+    text-align: right;
+    opacity: 0.85;
+    min-height: 14px;
+}
+
+#orders-chat-backdrop .msg-status.sending { color: #6b7280; }
+#orders-chat-backdrop .msg-status.sent { color: #16a34a; font-weight: 500; }
+#orders-chat-backdrop .msg-status.error { color: #dc2626; font-weight: bold; }
+
+#orders-chat-status { display: none; }
